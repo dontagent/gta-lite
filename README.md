@@ -74,3 +74,21 @@ Oyuncu prefab'ında da `ThirdPersonController` + `CarInteraction` eksikse ekleni
 - Polis / kovalamaca: aranma 1+ iken NavMeshAgent polisler
 - Ses: motor, klaxon, çarpma (AudioMixer)
 - Görev sistemi: ScriptableObject tabanlı teslimat görevleri
+
+## Otomatik .exe build (GitHub Actions)
+
+Windows `.exe`'i bu depo üzerinden GitHub Actions ile otomatik üretebilirsiniz
+(sandbox'ta Unity kurulu olmadığı için build bulutta çalışır):
+
+1. Unity lisansı alın ve depo **Settings → Secrets and variables → Actions**'a ekleyin:
+   - `UNITY_LICENSE` — Unity Personal lisans dosyası (.ulf) içeriği.
+     [game-ci aktivasyon rehberi](https://game.ci/docs/github/activation): Unity Hub'da manuel
+     aktivasyon dosyası oluşturup `.ulf` içeriğini secret'e yapıştırın.
+   - Pro/Plus lisansı kullanıyorsanız `UNITY_LICENSE` yerine `UNITY_EMAIL`,
+     `UNITY_PASSWORD`, `UNITY_SERIAL` secret'larını ekleyin.
+2. **Actions → Build Windows .exe → Run workflow** çalıştırın (push'ta da otomatik başlar).
+3. İş bitince **Summary → Artifacts → GtaLite-Windows64** indirin: içinde `GtaLite.exe`
+   ve yan dosyaları var. Zip'i açıp `GtaLite.exe`'yi çalıştırın.
+
+Build, sahneyi kendisi üretir (`CiBuild.Run` → `CityBuilder.BuildCity()` →
+`BuildPipeline.BuildPlayer`), yani sahneyi elle oluşturmanız gerekmez.
